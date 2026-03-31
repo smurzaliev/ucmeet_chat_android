@@ -53,7 +53,7 @@ dependencyResolutionManagement {
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
-rootProject.name = "SchildiNext"
+rootProject.name = "UCMeetChat"
 include(":app")
 include(":appnav")
 include(":appconfig")

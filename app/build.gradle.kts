@@ -218,12 +218,12 @@ android {
     }
 }
 
-// SC: downstream package name and versioning, overriding Element default config while reducing merge conflicts
-val scVersionMajor = 0
-val scVersionMinor = 11
+// UCMeet: downstream package name and versioning, overriding Element default config while reducing merge conflicts
+val scVersionMajor = 1
+val scVersionMinor = 0
 val scVersionPatch = 0
 // Following val is set by increment_version.sh based on the values above
-val scVersionMain = "0.7.6"
+val scVersionMain = "1.0.0"
 android {
     // Use a flavor for common things that the upstream config will not override by the build type
     flavorDimensions += "package"
@@ -232,40 +232,40 @@ android {
         // Common upstream overrides across all sc variants - only one flavor for this dimension to ensure it's picked up!
         create("sc") {
             dimension = "package"
-            versionCode = 1150
-            versionName = "0.11.0-ex_26_3_3"
+            versionCode = 1
+            versionName = "1.0.0-ex_26_3_3"
             isDefault = true
         }
-        // SC variants for different release tracks. Cannot do actual release types for those since fdroid build tools always want `release` builds.
+        // UCMeet variants. Keeping SC flavor structure for upstream merge compatibility.
         create("default") {
             dimension = "sc-variant"
-            applicationId = "chat.schildi.android"
+            applicationId = "org.ucmeet.UCMeetChat"
             isDefault = true
-            resValue("string", "sc_app_name", "SchildiChat Next")
-            resValue("string", "sc_app_name_launcher", "SchildiNext")
+            resValue("string", "sc_app_name", "UCMeet.Chat")
+            resValue("string", "sc_app_name_launcher", "UCMeet.Chat")
         }
         create("beta") {
             dimension = "sc-variant"
-            applicationId = "chat.schildi.next"
-            resValue("string", "sc_app_name", "SchildiChat Next (Beta)")
-            resValue("string", "sc_app_name_launcher", "SchildiNext β")
+            applicationId = "org.ucmeet.UCMeetChat.beta"
+            resValue("string", "sc_app_name", "UCMeet.Chat (Beta)")
+            resValue("string", "sc_app_name_launcher", "UCMeet.Chat β")
         }
         create("internal") {
             dimension = "sc-variant"
-            applicationId = "chat.schildi.next.internal"
-            resValue("string", "sc_app_name", "SchildiChat Next (Internal)")
-            resValue("string", "sc_app_name_launcher", "SchildiNext[i]")
+            applicationId = "org.ucmeet.UCMeetChat.internal"
+            resValue("string", "sc_app_name", "UCMeet.Chat (Internal)")
+            resValue("string", "sc_app_name_launcher", "UCMeet.Chat[i]")
         }
     }
     // Build types to override some more upstream values
     buildTypes {
         named("debug") {
-            resValue("string", "app_name", "SchildiChat Next dbg")
+            resValue("string", "app_name", "UCMeet.Chat dbg")
             buildConfigField("String", "SC_VERSION_MAIN", "\"$scVersionMain\"")
             buildConfigField("String", "SC_VERSION_ELEMENT", "\"${Versions.VERSION_NAME}\"")
         }
         named("release") {
-            resValue("string", "app_name", "SchildiChat Next")
+            resValue("string", "app_name", "UCMeet.Chat")
             buildConfigField("String", "SC_VERSION_MAIN", "\"$scVersionMain\"")
             buildConfigField("String", "SC_VERSION_ELEMENT", "\"${Versions.VERSION_NAME}\"")
         }

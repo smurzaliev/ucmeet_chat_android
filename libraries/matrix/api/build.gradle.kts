@@ -26,19 +26,19 @@ android {
     defaultConfig {
         buildConfigFieldStr(
             name = "CLIENT_URI",
-            value = BuildTimeConfig.URL_WEBSITE ?: "https://schildi.chat"
+            value = BuildTimeConfig.URL_WEBSITE ?: "https://www.ucmeet.info"
         )
         buildConfigFieldStr(
             name = "LOGO_URI",
-            value = BuildTimeConfig.URL_LOGO ?: "https://schildi.chat/img/icon-next.png"
+            value = BuildTimeConfig.URL_LOGO ?: "https://www.ucmeet.info/logo.png"
         )
         buildConfigFieldStr(
             name = "TOS_URI",
-            value = BuildTimeConfig.URL_ACCEPTABLE_USE ?: "https://schildi.chat/next/privacy//"
+            value = BuildTimeConfig.URL_ACCEPTABLE_USE ?: "https://www.ucmeet.info/terms"
         )
         buildConfigFieldStr(
             name = "POLICY_URI",
-            value = BuildTimeConfig.URL_POLICY ?: "https://schildi.chat/next/privacy//"
+            value = BuildTimeConfig.URL_POLICY ?: "https://www.ucmeet.info/privacy"
         )
     }
 }

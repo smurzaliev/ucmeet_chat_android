@@ -19,9 +19,9 @@ private const val COPYRIGHT_URL = BuildConfig.URL_COPYRIGHT
 private const val USE_POLICY_URL = BuildConfig.URL_ACCEPTABLE_USE
 private const val PRIVACY_URL = BuildConfig.URL_PRIVACY
 */
-private const val COPYRIGHT_URL = "https://element.io/copyright"
-private const val USE_POLICY_URL = "https://element.io/acceptable-use-policy-terms"
-private const val PRIVACY_URL = "https://schildi.chat/next/privacy/"
+private const val COPYRIGHT_URL = "https://www.ucmeet.info"
+private const val USE_POLICY_URL = "https://www.ucmeet.info/terms"
+private const val PRIVACY_URL = "https://www.ucmeet.info/privacy"
 
 sealed class ElementLegal(
     @StringRes val titleRes: Int,
