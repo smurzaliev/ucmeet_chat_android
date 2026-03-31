@@ -1,7 +1,7 @@
 # UCMeet.Chat Android — Implementation Progress
 
 **Last updated:** 2026-03-31
-**Branch:** `ucmeet` (3 commits ahead of `upstream/main`)
+**Branch:** `ucmeet` (4 commits ahead of `upstream/main`)
 **Build status:** GREEN ✓
 
 ---
@@ -9,6 +9,7 @@
 ## Git History (our commits)
 
 ```
+278a603  docs: add implementation progress tracker
 b14d5d8  Phase 2: OIDC, deep links, and call configuration for UCMeet
 75a2829  Phase 1: Rebrand identity and configuration to UCMeet.Chat
 5068492  Add migration guide and implementation plan for UCMeet.Chat fork
@@ -67,44 +68,73 @@ b14d5d8  Phase 2: OIDC, deep links, and call configuration for UCMeet
 
 ---
 
-## What's Next (Recommended Order)
+## Priority Recommendations
 
-### 1. Phase 4 — Colors (Ready Now, ~10h)
+### ★★★ Do Now (no blockers, can be done in parallel)
+
+| Priority | Phase | Task | Est. |
+|----------|-------|------|------|
+| 1 | 5 | **Localization** — trim locales to en+ru, replace "SchildiChat" strings | ~4h |
+| 2 | 7 | **Analytics audit** — verify SC's disabled state, check for leaked endpoints | ~2h |
+| 3 | 4 | **Color theme** — navy blue `#003B5D` across all theme files | ~10h |
+
+### ★★ Do Next (needs customer input first)
+
+| Priority | Phase | Task | Blocked On |
+|----------|-------|------|-----------|
+| 4 | 3 | **Push notifications** — Firebase + Sygnal config | Customer: Firebase project credentials |
+| 5 | 4 | **App icons** — replace SC turtle icons | Customer: UCMeet.Chat icon assets |
+
+### ★ Do Last
+
+| Priority | Phase | Task | Blocked On |
+|----------|-------|------|-----------|
+| 6 | 8 | **Release build & signing** | Signing keystore |
+| 7 | 9 | **Google Play publication** | Play Console access + all above done |
+
+---
+
+## What's Next — Detail
+
+### Next: Phase 5 — Localization (~4h)
+**Files:** `plugins/.../locales.kt`, `schildi/lib/.../values/strings.xml`, `values-ru/strings.xml`
+
+- Trim locale list from 35 → `en` + `ru`
+- Replace "SchildiChat" → "UCMeet.Chat" in SC-specific strings
+- Replace turtle-themed strings (onboarding, preferences)
+- Keep Russian translations — SC already has full `values-ru` coverage
+
+### Then: Phase 7 — Analytics Audit (~2h)
+- Confirm `ModulesConfig.kt` has `AnalyticsConfig.Disabled` (hardcoded `if (true)`)
+- Grep for any SC/sygnal/element analytics endpoints still present
+- Confirm MapTiler key `iKPA4bK9zgtadTEw8neu` flows correctly
+- Check `FossFcmDistributor.kt` VAPID key (SC infra) — disable if not using UnifiedPush
+
+### Then: Phase 4 — Colors (~10h)
 **Files:** `schildi/theme/ScColors.kt`, `ScLight.kt`, `ScDark.kt`, `ScBlack.kt`, `ScThemeExposures.kt`
 
-Replace SC's green accent palette with UCMeet navy blue:
+Replace SC's green/teal accent palette with:
 - `#003B5D` — primary (navy900)
 - `#004A75` — hovered (navy800)
 - `#005A8E` — pressed (navy700)
 - `#002D47` — dark (navy1000)
 - `#001F31` — darkest (navy1100)
 
-No blockers. Only customer icon assets are still missing (separate from colors).
+### Pending Customer: Phase 3 — Push (~12h when unblocked)
+**Need from customer:**
+- Decision: FCM / UnifiedPush / both (FCM recommended)
+- Firebase project credentials (`google-services.json` values for `firebase.xml`)
+- Sygnal configured on `push.ucmeet.org`:
+  ```yaml
+  org.ucmeet.UCMeetChat.android:
+    type: gcm
+    api_version: v1
+    project_id: <firebase-project-id>
+    service_account_file: /path/to/service-account.json
+  ```
 
-### 2. Phase 5 — Localization (Ready Now, ~4h)
-**Files:** `plugins/.../locales.kt`, `schildi/lib/.../values/strings.xml`, `values-ru/strings.xml`
-
-- Trim locale list to `en` + `ru`
-- Replace "SchildiChat" → "UCMeet.Chat" in SC-specific strings (~150 strings)
-- Replace "turtle" references in onboarding/preference strings
-
-No blockers.
-
-### 3. Phase 7 — Analytics Audit (Ready Now, ~2h)
-Quick verification pass — SC already disables most analytics. Check:
-- Verify ModulesConfig has `AnalyticsConfig.Disabled`
-- Grep for any remaining SC/sygnal endpoints
-- Verify MapTiler key flows through correctly
-
-### 4. Phase 3 — Push Notifications (Blocked)
-**Needs from customer:**
-- Firebase project credentials (`google-services.json` or equivalent `firebase.xml` values)
-- Sygnal configured on `push.ucmeet.org` with `type: gcm` and app ID `org.ucmeet.UCMeetChat.android`
-
-Decision still open: FCM only, UnifiedPush only, or both. FCM recommended for initial release.
-
-### 5. Phase 4 (icons) — Blocked
-**Needs from customer:** UCMeet.Chat icon assets in all Android densities (mdpi/hdpi/xhdpi/xxhdpi/xxxhdpi + adaptive icon layers).
+### Pending Customer: Icons
+Needed densities: mdpi(48), hdpi(72), xhdpi(96), xxhdpi(144), xxxhdpi(192) + adaptive foreground/background layers + Play Store 512×512.
 
 ---
 
