@@ -34,7 +34,7 @@
             android:label="@string/element_call"
             android:launchMode="singleTask"
             android:supportsPictureInPicture="true"
-            android:taskAffinity="io.element.android.features.call">
+            android:taskAffinity="org.ucmeet.UCMeetChat.features.call">
 
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
@@ -44,27 +44,27 @@
 
                 <data android:scheme="https" />
 
-                <!-- Matching asset file: https://call.element.io/.well-known/assetlinks.json -->
-                <data android:host="call.element.io" />
+                <!-- Matching asset file: https://call.ucmeet.org/.well-known/assetlinks.json -->
+                <data android:host="call.ucmeet.org" />
             </intent-filter>
-            <!-- Custom scheme to handle urls from other domains in the format: element://call?url=https%3A%2F%2Felement.io -->
+            <!-- Custom scheme to handle urls from other domains in the format: ucmeet://call?url=https%3A%2F%2Fcall.ucmeet.org -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="element" />
+                <data android:scheme="ucmeet" />
                 <data android:host="call" />
             </intent-filter>
-            <!-- Custom scheme to handle urls from other domains in the format: io.element.call:/?url=https%3A%2F%2Felement.io -->
+            <!-- Custom scheme to handle urls from other domains in the format: org.ucmeet.call:/?url=https%3A%2F%2Fcall.ucmeet.org -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="io.element.call" />
+                <data android:scheme="org.ucmeet.call" />
             </intent-filter>
 
         </activity>
@@ -75,7 +75,7 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleTask"
-            android:taskAffinity="io.element.android.features.call" />
+            android:taskAffinity="org.ucmeet.UCMeetChat.features.call" />
 
         <service
             android:name=".services.CallForegroundService"

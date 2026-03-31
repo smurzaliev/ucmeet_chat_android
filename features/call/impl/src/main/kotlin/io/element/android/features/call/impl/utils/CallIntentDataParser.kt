@@ -16,7 +16,7 @@ import dev.zacsweers.metro.Inject
 class CallIntentDataParser {
     private val validHttpSchemes = sequenceOf("https")
     private val knownHosts = sequenceOf(
-        "call.element.io",
+        "call.ucmeet.org",
     )
 
     fun parse(data: String?): String? {
@@ -24,10 +24,10 @@ class CallIntentDataParser {
         val scheme = parsedUrl.scheme
         return when {
             scheme in validHttpSchemes -> parsedUrl
-            scheme == "element" && parsedUrl.host == "call" -> {
+            scheme == "ucmeet" && parsedUrl.host == "call" -> {
                 parsedUrl.getUrlParameter()
             }
-            scheme == "io.element.call" && parsedUrl.host == null -> {
+            scheme == "org.ucmeet.call" && parsedUrl.host == null -> {
                 parsedUrl.getUrlParameter()
             }
             // This should never be possible, but we still need to take into account the possibility
