@@ -3,10 +3,10 @@ package chat.schildi.theme
 import androidx.compose.ui.graphics.Color
 
 internal object ScColors {
-    val colorAccentGreen = Color(0xff8bc34a)
-    val colorAccentGreenAlpha_21 = Color(0x218bc34a)
-    val colorAccentGreenAlpha_30 = Color(0x308bc34a)
-    val colorAccentGreenAlpha_80 = Color(0x808bc34a)
+    val colorAccentGreen = Color(0xFF003B5D)
+    val colorAccentGreenAlpha_21 = Color(0x21003B5D)
+    val colorAccentGreenAlpha_30 = Color(0x30003B5D)
+    val colorAccentGreenAlpha_80 = Color(0x80003B5D)
     val colorAccentRed = Color(0xfff44336)
     val colorAccentOrange = Color(0xffff5722)
     val colorAccentBlueLight = Color(0xff03a9f4)
@@ -73,13 +73,13 @@ val ScPowerLevelColors = PowerLevelColors(
 object ScBrandingColors {
     val onboardingGradientLight = listOf(
         //Color(0xffE3F2FD), Color(0xff90CAF9)
-        Color(0xffffffff), Color(0xffe2f0d2)
+        Color(0xffffffff), Color(0xffe6eef4)
     )
     val onboardingGradientDark = listOf(
-        Color(0xff0a5c7c), Color(0xff001a2a)
+        Color(0xff003b5d), Color(0xff001a2a)
     )
     val onboardingIconBgColors = listOf(
-        Color(0xff0a5c7c), Color(0xff001a2a)
+        Color(0xff003b5d), Color(0xff001a2a)
         //Color(0xff0D47A1), Color(0xff06234f)
     )
     val onboardingLogoOutlineDark = ScColors.colorWhiteAlpha_b3
