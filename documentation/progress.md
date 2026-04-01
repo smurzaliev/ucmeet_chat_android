@@ -1,7 +1,7 @@
 # UCMeet.Chat Android — Implementation Progress
 
-**Last updated:** 2026-03-31
-**Branch:** `ucmeet` (4 commits ahead of `upstream/main`)
+**Last updated:** 2026-04-01
+**Branch:** `ucmeet` (7 commits ahead of `upstream/main`)
 **Build status:** GREEN ✓
 
 ---
@@ -9,6 +9,10 @@
 ## Git History (our commits)
 
 ```
+f0525e6  Phase 4: Color theme — navy blue #003B5D replaces SC green accent
+be136ea  Phase 7: Analytics audit — fix remaining SC endpoints, placeholder WebPush config
+b4da86a  Phase 5: Localization — trim to en+ru, rebrand onboarding strings
+4593f9b  docs: update progress with priority recommendations
 278a603  docs: add implementation progress tracker
 b14d5d8  Phase 2: OIDC, deep links, and call configuration for UCMeet
 75a2829  Phase 1: Rebrand identity and configuration to UCMeet.Chat
@@ -25,10 +29,10 @@ b14d5d8  Phase 2: OIDC, deep links, and call configuration for UCMeet
 | 1 | Identity & configuration | ✅ Done | `75a2829` |
 | 2 | OIDC, deep links, calls | ✅ Done | `b14d5d8` |
 | 3 | Push notifications (Firebase) | ⏳ Blocked — needs Firebase credentials |
-| 4 | Branding & colors (navy blue) | 🔜 Ready | — |
-| 5 | Localization (en + ru) | 🔜 Ready | — |
+| 4 | Branding & colors (navy blue) | ✅ Done | `f0525e6` |
+| 5 | Localization (en + ru) | ✅ Done | `b4da86a` |
 | 6 | Calls configuration | ✅ Done (merged into Phase 2) | `b14d5d8` |
-| 7 | Analytics removal & security audit | 🔜 Ready (mostly already clean) | — |
+| 7 | Analytics removal & endpoint audit | ✅ Done | `be136ea` |
 | 8 | Release build & signing | ⏳ Blocked — needs keystore |
 | 9 | Google Play publication | ⏳ Blocked — needs Play Console |
 
@@ -66,65 +70,47 @@ b14d5d8  Phase 2: OIDC, deep links, and call configuration for UCMeet
 | `CallIntentDataParser.kt` | knownHosts → "call.ucmeet.org", schemes updated |
 | `OidcConfig.kt` | Cleared static registrations map (using DCR) |
 
+### Phase 5 — Localization (17 files)
+
+| File | Change |
+|------|--------|
+| `plugins/.../locales.kt` | Trimmed to `en`, `en-rUS`, `ru` only |
+| 14× deleted locale dirs | Removed values-ar/be/cs/de/eo/es/fr/in/ja/lv/pt-rBR/sk/uk/zh-rCN |
+| `schildi/lib/.../values/strings.xml` | `sc_onboarding_welcome_title` → "Welcome to UCMeet.Chat"; `sc_pref_tweaks_title` → "Tweaks" |
+| `schildi/lib/.../values-ru/strings.xml` | `sc_onboarding_welcome_title` → "Добро пожаловать в UCMeet.Chat" |
+
+Note: Onboarding tagline ("Bringing turtles into the Matrix") left as-is per customer decision.
+
+### Phase 7 — Analytics Audit & Endpoint Cleanup (2 files)
+
+| File | Change |
+|------|--------|
+| `features/preferences/impl/build.gradle.kts` | URL_PRIVACY fallback → `https://www.ucmeet.info/privacy` |
+| `FossFcmDistributor.kt` | SC WebPush endpoint + VAPID replaced with UCMeet placeholders (TODO: set up push.ucmeet.org) |
+
+Notes:
+- `ModulesConfig.kt` already hardcodes `AnalyticsConfig.Disabled` — no change needed
+- `SERVICES_POSTHOG_HOST` and `SERVICES_SENTRY_DSN` already null in BuildTimeConfig — clean
+- `BUG_REPORT_URL` already empty string — crash reporting disabled
+- `maven.spiritcroc.de` intentionally kept — required for SC's Rust Matrix SDK
+
+### Phase 4 — Color Theme: Navy Blue (1 file)
+
+| File | Change |
+|------|--------|
+| `schildi/theme/src/main/kotlin/chat/schildi/theme/ScColors.kt` | `colorAccentGreen` → `#003B5D`; alpha variants (_21/_30/_80) updated; onboarding gradient light → pale navy `#E6EEF4`; gradient dark + icon bg top stop → `#003B5D` |
+
+Note: ScLight.kt, ScDark.kt, ScBlack.kt, ScThemeExposures.kt all reference `ScColors` constants and updated automatically — no direct edits needed.
+
 ---
 
-## Priority Recommendations
+## Remaining Work (Blocked on Customer)
 
-### ★★★ Do Now (no blockers, can be done in parallel)
+### Phase 3 — Push Notifications (~12h when unblocked)
 
-| Priority | Phase | Task | Est. |
-|----------|-------|------|------|
-| 1 | 5 | **Localization** — trim locales to en+ru, replace "SchildiChat" strings | ~4h |
-| 2 | 7 | **Analytics audit** — verify SC's disabled state, check for leaked endpoints | ~2h |
-| 3 | 4 | **Color theme** — navy blue `#003B5D` across all theme files | ~10h |
-
-### ★★ Do Next (needs customer input first)
-
-| Priority | Phase | Task | Blocked On |
-|----------|-------|------|-----------|
-| 4 | 3 | **Push notifications** — Firebase + Sygnal config | Customer: Firebase project credentials |
-| 5 | 4 | **App icons** — replace SC turtle icons | Customer: UCMeet.Chat icon assets |
-
-### ★ Do Last
-
-| Priority | Phase | Task | Blocked On |
-|----------|-------|------|-----------|
-| 6 | 8 | **Release build & signing** | Signing keystore |
-| 7 | 9 | **Google Play publication** | Play Console access + all above done |
-
----
-
-## What's Next — Detail
-
-### Next: Phase 5 — Localization (~4h)
-**Files:** `plugins/.../locales.kt`, `schildi/lib/.../values/strings.xml`, `values-ru/strings.xml`
-
-- Trim locale list from 35 → `en` + `ru`
-- Replace "SchildiChat" → "UCMeet.Chat" in SC-specific strings
-- Replace turtle-themed strings (onboarding, preferences)
-- Keep Russian translations — SC already has full `values-ru` coverage
-
-### Then: Phase 7 — Analytics Audit (~2h)
-- Confirm `ModulesConfig.kt` has `AnalyticsConfig.Disabled` (hardcoded `if (true)`)
-- Grep for any SC/sygnal/element analytics endpoints still present
-- Confirm MapTiler key `iKPA4bK9zgtadTEw8neu` flows correctly
-- Check `FossFcmDistributor.kt` VAPID key (SC infra) — disable if not using UnifiedPush
-
-### Then: Phase 4 — Colors (~10h)
-**Files:** `schildi/theme/ScColors.kt`, `ScLight.kt`, `ScDark.kt`, `ScBlack.kt`, `ScThemeExposures.kt`
-
-Replace SC's green/teal accent palette with:
-- `#003B5D` — primary (navy900)
-- `#004A75` — hovered (navy800)
-- `#005A8E` — pressed (navy700)
-- `#002D47` — dark (navy1000)
-- `#001F31` — darkest (navy1100)
-
-### Pending Customer: Phase 3 — Push (~12h when unblocked)
 **Need from customer:**
-- Decision: FCM / UnifiedPush / both (FCM recommended)
-- Firebase project credentials (`google-services.json` values for `firebase.xml`)
-- Sygnal configured on `push.ucmeet.org`:
+- `google-services.json` from new Firebase project → extract values into `firebase.xml`
+- Sygnal server configured on `push.ucmeet.org`:
   ```yaml
   org.ucmeet.UCMeetChat.android:
     type: gcm
@@ -132,9 +118,26 @@ Replace SC's green/teal accent palette with:
     project_id: <firebase-project-id>
     service_account_file: /path/to/service-account.json
   ```
+- Decision on UnifiedPush embedded FCM relay (currently placeholder TODO in FossFcmDistributor)
 
-### Pending Customer: Icons
-Needed densities: mdpi(48), hdpi(72), xhdpi(96), xxhdpi(144), xxxhdpi(192) + adaptive foreground/background layers + Play Store 512×512.
+### App Icons (~2h when assets provided)
+
+Customer confirmed: same icons as iOS fork.
+
+Needed densities:
+- mdpi (48×48), hdpi (72×72), xhdpi (96×96), xxhdpi (144×144), xxxhdpi (192×192)
+- Adaptive icon: foreground layer + background layer
+- Play Store feature graphic: 512×512
+
+### Phase 8 — Release Build & Signing
+
+Needs signing keystore. Once available:
+- Add `keystore.jks` + `keystore.properties`
+- Update `app/build.gradle.kts` signingConfigs
+
+### Phase 9 — Google Play Publication
+
+Needs Play Console access. APK/AAB targets: `gplayScDefaultRelease`.
 
 ---
 
@@ -142,10 +145,10 @@ Needed densities: mdpi(48), hdpi(72), xhdpi(96), xxhdpi(144), xxxhdpi(192) + ada
 
 | # | Decision | Status |
 |---|----------|--------|
-| D1 | Push: FCM vs UnifiedPush | ⏳ Pending customer input |
-| D5 | Firebase project (reuse iOS `matrix-8c24a` or new) | ⏳ Pending customer |
-| D7 | Icon assets | ⏳ Customer to provide |
-| D8 | Onboarding tagline (replaces "Bringing turtles into the Matrix") | ⏳ Customer to provide |
+| D1 | Push: both FCM + UnifiedPush | ✅ Confirmed (both enabled) |
+| D5 | Firebase project | ⏳ Customer creating new project |
+| D7 | Icon assets | ⏳ Customer to provide (same as iOS) |
+| D8 | Onboarding tagline | ✅ Leave as-is ("Bringing turtles into the Matrix") |
 | D12 | Permalink base URL (ucmatrix.org) | Post-launch |
 
 ---
@@ -187,5 +190,7 @@ Build command:
 |-------|--------------|
 | 1 | 12 |
 | 2 | 13 |
-| Remaining (est.) | ~29 |
-| **Total (est.)** | **~54** |
+| 5 | 17 (14 deletions + 3 edits) |
+| 7 | 2 |
+| 4 | 1 |
+| **Total** | **45** |
