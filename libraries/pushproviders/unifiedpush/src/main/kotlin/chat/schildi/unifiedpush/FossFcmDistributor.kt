@@ -6,10 +6,12 @@ import org.unifiedpush.android.embedded_fcm_distributor.Gateway
 class FossFcmDistributor: EmbeddedDistributorReceiver() {
 
     override val gateway = object : Gateway {
-        override val vapid = "BHX_kWKtwJNHO0oQrbyvyDpB0_FIs5ZnzlOZ5lwBtocEE55GJkcBfuPJfkEt1zjBseFdG_eGJrrmiwSm8N_vIUA"
+        // TODO: Replace with UCMeet VAPID public key once WebPush relay is set up at push.ucmeet.org
+        override val vapid = "REPLACE_WITH_UCMEET_VAPID_KEY"
 
         override fun getEndpoint(token: String): String {
-            return "https://up.spiritcroc.de/wpfcm?t=$token"
+            // TODO: WebPush relay endpoint — pending UCMeet infrastructure setup
+            return "https://push.ucmeet.org/wpfcm?t=$token"
         }
     }
 
